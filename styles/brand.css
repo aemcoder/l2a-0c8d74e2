@@ -1,0 +1,18 @@
+:root {
+  --heading-font-family: "Syncopate", sans-serif;
+  --body-font-family: "Instrument Sans", sans-serif;
+
+  --background-color: #ffffff;
+  --text-color: #0f1a14;
+  --link-color: #0f1a14;
+  --link-hover-color: #e8651a;
+
+  --accent-color: #e8651a;
+  --dark-color: #0f1a14;
+  --light-color: #f5f5f3;
+
+  --section-padding: 64px;
+  --nav-height: 75px;
+}
+
+html, body { overflow: auto !important; }

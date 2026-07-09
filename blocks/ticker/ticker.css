@@ -1,0 +1,67 @@
+/* Full-width block: override the section wrapper's max-width constraint */
+.ticker-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.ticker {
+  --ticker-bg: transparent;
+  --ticker-text: var(--text-color, #0f1a14);
+  --ticker-accent: var(--accent-color, #e8651a);
+  --ticker-gap: 32px;
+  --ticker-duration: 40s;
+
+  background: var(--ticker-bg);
+  color: var(--ticker-text);
+  border-top: 1px solid var(--ticker-accent);
+  border-bottom: 1px solid var(--ticker-accent);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ticker-gap);
+  width: max-content;
+  animation: ticker-scroll var(--ticker-duration) linear infinite;
+  will-change: transform;
+}
+
+.ticker-track span {
+  font-family: var(--heading-font-family, sans-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.4px;
+  color: var(--ticker-text);
+}
+
+.ticker-track span.ticker-sep {
+  color: var(--ticker-accent);
+  font-weight: 400;
+}
+
+@media (width >= 900px) {
+  .ticker-track span {
+    font-size: 32px;
+    letter-spacing: -0.64px;
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}

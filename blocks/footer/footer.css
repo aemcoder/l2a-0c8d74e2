@@ -1,20 +1,114 @@
 footer {
-  background-color: var(--light-color);
+  background-color: var(--dark-color);
+  color: #ffffff;
   font-size: var(--body-font-size-xs);
+  border-top: 4px solid var(--accent-color);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 48px 24px 32px;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+footer .footer li {
+  margin: 10px 0;
+}
+
+footer .footer h2 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer .footer a:any-link {
+  color: #b7bdb9;
+}
+
+footer .footer a:hover,
+footer .footer a:focus-visible {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+footer .footer svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* brand column */
+footer .footer .footer-brand p:first-child {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer .footer .footer-brand p + p {
+  margin-top: 16px;
+  max-width: 320px;
+  color: #b7bdb9;
+  line-height: 1.5;
+}
+
+/* top area: 4-column grid */
+footer .footer div:has(> .footer-col) {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* bottom bar */
+footer .footer div:has(> .footer-copyright) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  color: #b7bdb9;
+}
+
+footer .footer .footer-copyright p,
+footer .footer .footer-tagline p {
+  color: #b7bdb9;
+}
+
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 64px 32px 40px;
+  }
+
+  footer .footer div:has(> .footer-col) {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  footer .footer .footer-col {
+    flex: 1;
+  }
+
+  footer .footer div:has(> .footer-copyright) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 }

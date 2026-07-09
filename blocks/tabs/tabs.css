@@ -1,0 +1,126 @@
+.tabs {
+  --tabs-accent: #e8651a;
+  --tabs-inactive: #c8c2b8;
+  --tabs-border: #ddd8cf;
+  --tabs-gap: 16px;
+}
+
+/* tab bar */
+.tabs .tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--tabs-border);
+  margin-bottom: 24px;
+}
+
+.tabs .tabs-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 4px solid transparent;
+  cursor: pointer;
+  margin: 0 32px 0 0;
+  padding: 8px 0;
+  color: var(--tabs-inactive);
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tabs .tabs-tab:hover {
+  color: var(--text-color);
+}
+
+.tabs .tabs-tab.is-active {
+  color: var(--text-color);
+  border-bottom-color: var(--tabs-accent);
+}
+
+/* panels */
+.tabs .tabs-pane {
+  display: none;
+}
+
+.tabs .tabs-pane.is-active {
+  display: block;
+}
+
+.tabs .tabs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--tabs-gap);
+}
+
+/* cards */
+.tabs .tabs-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--tabs-border);
+  border-radius: 20px;
+  background-color: var(--background-color);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabs .tabs-card:hover {
+  border-color: var(--tabs-accent);
+}
+
+.tabs .tabs-card:hover h3 {
+  color: var(--tabs-accent);
+}
+
+.tabs .tabs-card-image {
+  line-height: 0;
+}
+
+.tabs .tabs-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tabs .tabs-card-body {
+  padding: 16px;
+}
+
+.tabs .tabs-card-tag {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 5px 10px 3px;
+  background-color: var(--tabs-accent);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tabs .tabs-card h3 {
+  margin: 12px 0 8px;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tabs .tabs-card p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-xs);
+}
+
+@media (width >= 480px) {
+  .tabs .tabs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 700px) {
+  .tabs .tabs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
